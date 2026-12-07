@@ -1,6 +1,20 @@
 ---
 name: ulanzi-plugin
-description: Turn ideas into working Ulanzi Studio JavaScript .ulanziPlugin plugins using protocol V3.1.0; adapt open-source examples, repair, validate, and package plugins. Use for creative application integrations, plugin manifests, main services, Property Inspectors, Keypad/Encoder actions, device adaptation, AI Agent subscriptions, icons, banners, localization, and marketplace preparation.
+display_name: Ulanzi 插件
+display_name_en: Ulanzi Plugin
+description: 把一句话需求做成可加载的 Ulanzi Studio 插件
+description_zh: 面向 Ulanzi Studio 插件创作的开源 Agent Skill，含插件协议 V3.1.0、开发工具与六个创作软件示例，把修图、剪辑、调色的高频操作变成一键触发。
+description_en: Turn a one-line idea into a loadable Ulanzi Studio plugin, with protocol V3.1.0, dev tools and six creative-app examples.
+examples_zh:
+  - "创建一个 Ulanzi Studio 专注计时器插件：D200 按键短按开始/暂停、长按 1 秒重置，屏幕显示剩余时间，交付可加载的 .ulanziPlugin 文件夹。"
+  - "参考 Premiere Pro 示例，创作时间线控制插件，先实现播放头移动和时间线缩放两个旋钮动作。"
+  - "帮我修一个插件：动作在面板可见但无法拖到旋钮上，先定位原因再最小改动修复。"
+examples_en:
+  - "Build a focus timer plugin for D200: short press to start/pause, 1s long press to reset, and show remaining time."
+  - "Using the Premiere Pro example, create a timeline control plugin with playhead move and timeline zoom encoder actions."
+  - "Fix a plugin: the action is visible in the panel but cannot be dropped onto a dial — diagnose first, then apply a minimal fix."
+version: 1.0.0
+author: "Shenzhen VIJIM Technology Co., Ltd."
 ---
 
 # Ulanzi Plugin

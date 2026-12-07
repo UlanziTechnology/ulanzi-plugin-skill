@@ -48,6 +48,20 @@ Compare or back up an existing directory before replacing it. Current [OpenAI do
 
 </details>
 
+### Install through a WorkBuddy conversation
+
+With Git available, open your plugin development project in WorkBuddy and send this prompt:
+
+```text
+Install ulanzi-plugin from https://github.com/UlanziTechnology/ulanzi-plugin-skill/tree/skill
+into this project's .codebuddy/skills/ulanzi-plugin directory.
+Fetch the complete skill, preserve any existing installation, and read SKILL.md.
+```
+
+WorkBuddy discovers skills in the project's `.codebuddy/skills/` directory. In a new conversation in the same project, ask to use `ulanzi-plugin`. [WorkBuddy project documentation](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project)
+
+You can also [download the ZIP](https://github.com/UlanziTechnology/ulanzi-plugin-skill/archive/refs/heads/skill.zip) and import it through **Skills → Add Skill → Upload Skill**. [WorkBuddy skill documentation](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+
 The recommended command uses the generated **`skill` lightweight branch**: approximately **1.4 MiB** of protocol documentation, helpers, instructions, and device artwork. The six plugins and their dependencies remain under `plugins/` on the main branch and are not installed with the skill. Publish the lightweight branch before using its GitHub URL. Python 3.9+ is needed only when running the helper scripts.
 
 The shorthand `UlanziTechnology/ulanzi-plugin-skill --skill ulanzi-plugin` also discovers `skills/ulanzi-plugin/` on main, but the CLI's Git path may first download the entire main branch. Use the lightweight branch URL above to reduce transfer size as well as installed size.
