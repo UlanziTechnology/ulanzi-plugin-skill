@@ -47,6 +47,20 @@ git clone --depth 1 --branch skill https://github.com/UlanziTechnology/ulanzi-pl
 
 </details>
 
+### WorkBuddy 对话安装
+
+本机有 Git 时，在 WorkBuddy 中打开插件开发项目，发送以下提示词：
+
+```text
+请从 https://github.com/UlanziTechnology/ulanzi-plugin-skill/tree/skill
+将 ulanzi-plugin 安装到当前项目的 .codebuddy/skills/ulanzi-plugin。
+获取完整的技能目录，保留已有安装，然后读取 SKILL.md。
+```
+
+WorkBuddy 会发现项目 `.codebuddy/skills/` 目录中的技能。之后可在同一项目的新会话中指定使用 `ulanzi-plugin`。[WorkBuddy 项目文档](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project)
+
+也可[下载 ZIP](https://github.com/UlanziTechnology/ulanzi-plugin-skill/archive/refs/heads/skill.zip)，通过 **技能 → 添加技能 → 上传技能**导入。[WorkBuddy 技能文档](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+
 推荐命令指向自动生成的 **`skill` 轻量分支**，安装内容只有协议、脚本、说明和设备素材，约 **1.4 MiB**。六个插件及其依赖保留在主分支 `plugins/`，不随 skill 安装。GitHub 安装需先发布该分支，辅助脚本所需 Python 3.9+ 仅在运行脚本时需要。
 
 使用普通 `UlanziTechnology/ulanzi-plugin-skill --skill ulanzi-plugin` 也能从主分支发现 `skills/ulanzi-plugin/`，但 CLI 的 Git 路径可能先下载整个主分支；想减少下载量，请使用上面的轻量分支地址。
