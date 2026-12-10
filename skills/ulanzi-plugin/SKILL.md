@@ -13,7 +13,7 @@ examples_en:
   - "Build a focus timer plugin for D200: short press to start/pause, 1s long press to reset, and show remaining time."
   - "Using the Premiere Pro example, create a timeline control plugin with playhead move and timeline zoom encoder actions."
   - "Fix a plugin: the action is visible in the panel but cannot be dropped onto a dial — diagnose first, then apply a minimal fix."
-version: 1.0.0
+version: 1.1.0
 author: "Shenzhen VIJIM Technology Co., Ltd."
 ---
 
@@ -39,6 +39,21 @@ When the user asks what this skill can do or explores creative workflows, proact
 | Jianying Pro | Trigger editing shortcuts and control the timeline, selected sliders, and color wheels through the Python plugin. |
 
 Present these as capabilities represented by the repository's existing plugins. Separate existing operations from new features that would need implementation. Check the selected example's application version, platform, companion extension, and source completeness before promising it will work in the user's environment. Use the [example catalog](references/examples.md) to fetch the relevant source only when implementation or diagnosis requires it; introducing capabilities does not require downloading every example.
+
+## Device selection, delivery, and on-device acceptance (mandatory)
+
+These three gates apply to every create task. Do not skip them even for a concrete, well-specified request.
+
+1. **Device single-choice during the interview.** Ask which ONE device the plugin is designed for. The allowed options are `D200`, `D200H`, `D200X`, `Dial (D100)`, `DialMini (D100N)`, and `Vibe Key (AU05)`. A single answer is the *design target*, not necessarily a single value in `Devices`: for new D200-series actions keep the family filter `["D200","D200H","D200X"]` unless a verified hardware constraint requires narrowing (see below). Record the choice and use it to decide layout geometry, example actions, and banner assets.
+2. **Delivery always ends with three user-facing steps.** After the plugin is built and deployed, state explicitly: (a) **install** — install the package and restart Ulanzi Studio; (b) **find** — open Studio, switch to the matching device, search the plugin name in the right-hand plugin/action list (clear the search box first; check both localized names); (c) **use** — drag the plugin's action onto a key or dial. Never hand over a bare ZIP with no guidance. Distinguish "the assistant deployed it locally" from "the user must install it themselves".
+3. **Guide on-device validation and iterate.** Ask the user to press the key or turn the dial on the real device, report the actual result, and feed it back into the design loop. Studio preview, a green "connected" badge, and browser simulations are NOT on-device validation. State which checks could not be performed.
+
+Host/device prerequisites are separate branches with their own guidance:
+
+- **Studio not installed**: confirm with more than one detection method; a single failed shell command (especially a glob) is not evidence. If Studio is genuinely absent or the desktop is unreachable from a remote/container environment, deliver the complete package plus install guidance and report the limitation. Never download or install Studio on the user's behalf. Use a neutral phrase such as "download from the official Ulanzi channel" rather than inventing a URL.
+- **Device not connected**: Studio deployment and plugin loading can still proceed. Use Studio panel preview as a *degraded* check, label it explicitly as "not an on-device test", and ask the user to connect the matching device before the real validation step. External results, key feel, continuous dial events, and device-specific geometry cannot be verified while disconnected.
+
+Choose the smallest architecture and layout that fits the selected device. See [Device coordinate systems and profile generation](references/plugin-workflow.md#device-coordinate-systems-and-profile-generation) for the authoritative coordinate tables, the 13-cell D200X game layout, the Vibe Key boundary, and the profile file format.
 
 ## Start
 
@@ -136,6 +151,21 @@ python3 scripts/validate_plugin.py /path/to/com.ulanzi.example.ulanziPlugin --st
 The second command also checks marketplace metadata, Banner paths, and present locale metadata. This is a static check, not proof of host or hardware compatibility. Run relevant project build/check commands and verify connection, add/settings, press/dial, active-page changes, deletion, and reconnect in the host when available. Report checks that could not be performed.
 
 For local creation or repair with Studio installed, proactively follow [Local installation and host acceptance](references/plugin-workflow.md#local-installation-and-host-acceptance) before final delivery; a separate installation request is unnecessary. Prefer a platform-appropriate directory link to the stable development package, with copying as a fallback. Honor source/package-only requests and report deployment blockers. Verify the installed files, plugin registration, action visibility, inspector, and real result separately. A browser simulation or green plugin status alone does not prove the complete interaction works.
+
+Troubleshooting rules distilled from a real failed installation (R1–R6); follow this order and do not guess UI state you cannot observe:
+
+1. **Cross-check environment detection (R1).** Never conclude "Studio is not installed" from one failed command; a zsh glob with no match aborts the whole command. Verify separately with `mdfind`/`ps`/application directories (macOS) or the actual install/registry paths (Windows).
+2. **Never hand over a bare package (R2).** Every delivery includes the install → find → use steps, and distinguishes "assistant deployed it" from "user must install it". A ZIP with no guidance is an incomplete delivery.
+3. **If an action seems missing (R3)**, first check the selected device, clear the action search, and inspect localized names — only then inspect `Devices` / `Controllers` / load errors. Do not repeatedly request screenshots or pop-ups when permission is denied; switch to plain-text guidance immediately.
+4. **When the user says "it won't install" (R4)**, confirm from logs that the instance landed, then check legacy icon APIs: old devices reject `setPathIcon` with a path; prefer `setBaseDataIcon` with `readFileSync(...)->base64`. Only after those checks inspect device/controller filters and restart the host. Do not lead with a filter-mismatch guess.
+5. **After any source edit to a generated build (R5)**, rebuild → sync the installed directory → verify the installed hash matches the source → restart Studio. An old bundle in the install directory is a common cause of "my fix did nothing".
+6. **Use observable evidence, not guesses (R6).** If you cannot see the screen, say so. Rely on logs, process checks, and file state; mark unobservable UI states as unverified, and never call a green status, browser simulation, or static check an on-device pass.
+
+For any create or repair task, diagnose by root cause using [First-principles failure modes and the pre-delivery acceptance checklist](references/plugin-workflow.md#first-principles-failure-modes-and-the-pre-delivery-acceptance-checklist), then tick every item before delivery. Green unit tests alone do not substitute for it.
+
+For state fidelity, entity binding, authoritative-signal and measured-visual bugs seen in production integrations, apply [First-principles failure modes (roots 5–8 and the symptom map)](references/plugin-workflow.md#first-principles-failure-modes-and-the-pre-delivery-acceptance-checklist) in addition to the checklist above — it covers silent fail-open defaults, cross-session state leakage, proxy-vs-authoritative claims, and unmeasured visuals.
+
+For third-party app integrations and Property Inspector persistence/loading bugs, apply [Third-party integration and Property Inspector reliability](references/plugin-workflow.md#third-party-integration-and-property-inspector-reliability) before delivery — it covers config-field verification, honest status wording, active `getSettings()`, click-copy hangs, asset path depth, and panel contrast/layout.
 
 For generated `dist/` output, rebuild after source edits. Inspect final assets and package contents. Zip the `.ulanziPlugin` folder itself as the archive root; in Python use `plugin.parent / f"{plugin.name}.zip"` to preserve the full folder name.
 
